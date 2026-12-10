@@ -236,7 +236,7 @@ export default function NewSalePage() {
     setCart([]);
     setNotes("");
     setOrderNumber("");
-    setPaymentMethodId(paymentMethods?.[0]?.id || "");
+    setPaymentMethodId(paymentMethods?.[2]?.id || "");
     setPointOfSale("LOCAL");
   };
 
