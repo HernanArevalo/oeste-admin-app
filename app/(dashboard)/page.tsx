@@ -116,6 +116,7 @@ export default function NewSalePage() {
   const [orderNumber, setOrderNumber] = useState("");
   const [isPaid, setIsPaid] = useState(true);
   const [isDelivered, setIsDelivered] = useState(true);
+  const [isSendingToWPP, setIsSendingToWPP] = useState(true);
   const [noStockAllowed, setNoStockAllowed] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -123,7 +124,7 @@ export default function NewSalePage() {
 
   useEffect(() => {
     if (paymentMethods && paymentMethods.length > 0 && !paymentMethodId) {
-      setPaymentMethodId(paymentMethods[0].id);
+      setPaymentMethodId(paymentMethods[2].id);
     }
   }, [paymentMethods, paymentMethodId]);
 
@@ -305,6 +306,7 @@ export default function NewSalePage() {
             notes: notes || null,
           },
           sale_items: n8nSaleItems,
+          sendToWpp: isSendingToWPP || false,
         };
 
         const url = process.env.NEXT_PUBLIC_N8N_SEND_SALE_BY_WPP_URL;
@@ -473,57 +475,73 @@ export default function NewSalePage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="relative col-span-2">
-              <label className="text-xs text-muted-foreground mb-1 block w-full">
-                Orden de Compra
-              </label>
-              <span
-                className={cn(
-                  "absolute left-3 top-7.5 text-muted-foreground leading-none",
-                  pointOfSale !== "WEB" && "opacity-50",
-                )}
-              >
-                #
-              </span>
-              <Textarea
-                placeholder="0000"
-                value={orderNumber}
-                onChange={(e) => setOrderNumber(e.target.value)}
-                rows={1}
-                className="resize-none pl-7 min-h-0 w-20"
-                disabled={pointOfSale !== "WEB"}
-              />
-            </div>
-
-            <div className="flex flex-col items-center justify-between">
-              <label className="text-xs text-muted-foreground mb-1 block text-center">
-                Abonado
-              </label>
-              <Checkbox
-                className={cn(
-                  "h-6 w-6 border-gray-400 mb-2 opacity-80",
-                  "data-[state=checked]:bg-green-500",
-                  "data-[state=checked]:border-green-500",
-                  "data-[state=checked]:text-white",
-                )}
-                checked={isPaid}
-                onCheckedChange={(checked) => setIsPaid(checked === true)}
-              />
-            </div>
-            <div className="flex flex-col items-center justify-between">
-              <label className="text-xs text-muted-foreground mb-1 block">
-                Entregado
-              </label>
-              <Checkbox
-                className={cn(
-                  "h-6 w-6 border-gray-400 mb-2 opacity-80",
-                  "data-[state=checked]:bg-green-500",
-                  "data-[state=checked]:border-green-500",
-                  "data-[state=checked]:text-white",
-                )}
-                checked={isDelivered}
-                onCheckedChange={(checked) => setIsDelivered(checked === true)}
-              />
+              {/* <div className="relative col-span-2">
+                <label className="text-xs text-muted-foreground mb-1 block w-full">
+                  Orden de Compra
+                </label>
+                <span
+                  className={cn(
+                    "absolute left-3 top-7.5 text-muted-foreground leading-none",
+                    pointOfSale !== "WEB" && "opacity-50",
+                  )}
+                >
+                  #
+                </span>
+                <Textarea
+                  placeholder="0000"
+                  value={orderNumber}
+                  onChange={(e) => setOrderNumber(e.target.value)}
+                  rows={1}
+                  className="resize-none pl-7 min-h-0 w-20"
+                  disabled={pointOfSale !== "WEB"}
+                />
+            </div> */}
+            <div className="col-span-full w-full justify-center items-center flex flex-row gap-4">
+              <div className="flex flex-col items-center justify-between w-fit">
+                <label className="text-xs text-muted-foreground mb-1 block text-center">
+                  Abonado
+                </label>
+                <Checkbox
+                  className={cn(
+                    "h-6 w-6 border-gray-400 mb-2 opacity-80",
+                    "data-[state=checked]:bg-green-500",
+                    "data-[state=checked]:border-green-500",
+                    "data-[state=checked]:text-white",
+                  )}
+                  checked={isPaid}
+                  onCheckedChange={(checked) => setIsPaid(checked === true)}
+                />
+              </div>
+              <div className="flex flex-col items-center justify-between w-fit">
+                <label className="text-xs text-muted-foreground mb-1 block">
+                  Entregado
+                </label>
+                <Checkbox
+                  className={cn(
+                    "h-6 w-6 border-gray-400 mb-2 opacity-80",
+                    "data-[state=checked]:bg-green-500",
+                    "data-[state=checked]:border-green-500",
+                    "data-[state=checked]:text-white",
+                  )}
+                  checked={isDelivered}
+                  onCheckedChange={(checked) => setIsDelivered(checked === true)}
+                />
+              </div>
+              <div className="flex flex-col items-center justify-between w-fit">
+                <label className="text-xs text-muted-foreground mb-1 block text-center">
+                  Enviar Wpp
+                </label>
+                <Checkbox
+                  className={cn(
+                    "h-6 w-6 border-gray-400 mb-2 opacity-80",
+                    "data-[state=checked]:bg-green-500",
+                    "data-[state=checked]:border-green-500",
+                    "data-[state=checked]:text-white",
+                  )}
+                  checked={isSendingToWPP}
+                  onCheckedChange={(checked) => setIsSendingToWPP(checked === true)}
+                />
+              </div>
             </div>
           </div>
 
