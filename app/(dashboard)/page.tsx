@@ -304,9 +304,9 @@ export default function NewSalePage() {
             ...sale,
             payment_method: selectedPaymentMethod?.name || null,
             notes: notes || null,
+            sendToWpp: isSendingToWPP || false,
           },
           sale_items: n8nSaleItems,
-          sendToWpp: isSendingToWPP || false,
         };
 
         const url = process.env.NEXT_PUBLIC_N8N_SEND_SALE_BY_WPP_URL;
